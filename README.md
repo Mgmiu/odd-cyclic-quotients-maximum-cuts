@@ -1,6 +1,6 @@
 # A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients
 
-**Xiangpeng Zhu** (朱翔鹏) — Beijing Institute of Technology
+**Xiangpeng Zhu** — Beijing Institute of Technology
 
 [![PDF](https://img.shields.io/badge/paper-PDF-teal)](./Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf)
 [![Pages](https://img.shields.io/badge/landing%20page-GitHub%20Pages-006857)](https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/)
