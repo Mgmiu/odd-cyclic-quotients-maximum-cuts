@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,tikz,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{teal}{HTML}{006857}
+\definecolor{mist}{HTML}{EFF7F5}
+\definecolor{slate}{HTML}{455E6D}
+\definecolor{gold}{HTML}{AD4E1F}
+\hypersetup{allcolors=teal,pdftitle={A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients},pdfauthor={Xiangpeng Zhu},pdfsubject={Extremal graph theory},pdfkeywords={Cayley graph, maximum cut, fractional cycle decomposition}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Maximum cuts in Cayley graphs}}
+\fancyhead[R]{\small\color{teal}\textsc{Odd cyclic quotients}}
+\fancyfoot[L]{\footnotesize\color{slate}\textsc{Research note}\enspace$\cdot$\enspace Working draft}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\linespread{1.14}\raggedbottom
+\newcommand{\sectiontitle}[2]{\pdfbookmark[1]{#2}{sec#1}\noindent{\sffamily\bfseries\Large\color{teal}#1}\quad{\bfseries\Large\color{ink}#2}\par\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\key}[1]{{\color{teal}\bfseries #1}}
+\newcommand{\panel}[1]{\par\smallskip{\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}}\par\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mc}{\operatorname{MaxCut}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\id}{1_\Gamma}
+\newcommand{\done}{\unskip\nobreak\hfill$\square$}
+\newcommand{\proofstart}{\textit{Proof.}\enspace}
+\newcommand{\ak}{\alpha_k}
+\newcommand{\lb}{L_k(\alpha)}
+\begin{document}
+\pdfbookmark[1]{Main result}{main}
+{\raggedright\fontsize{19}{23}\selectfont\bfseries\color{ink}
+A Sharp Density Threshold for Maximum Cuts\\
+in Cayley Graphs over Odd Cyclic Quotients\par}
+\medskip
+{\large\bfseries\color{teal}Xiangpeng Zhu}\quad{\normalsize\color{slate}Beijing Institute of Technology}\par
+\smallskip
+\textbf{Abstract.} Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order $k$. If the forward steps occupy at least $k/(2k-2)$ of their coset, the maximum cut contains exactly $(1-1/k)$ of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto $\Z_2$. The same argument gives a fractional decomposition into $k$-cycles above and at the threshold.
+
+\subt{1 \quad The problem and the result}
+Let $\pi:\Gamma\to\Z_k$ be a surjective homomorphism from a finite group, with $k\ge3$ odd. We write $\Gamma$ multiplicatively and $\Z_k$ additively. Set
+\[
+ K=\ker\pi,\qquad M=|K|,\qquad N=|\Gamma|=kM,\qquad F=\pi^{-1}(1).
+\]
+Choose $\varnothing\ne T\subseteq F$, put $t=|T|$, $\alpha=t/M$, and form the undirected graph $G=\Cay(\Gamma,T\cup T^{-1})$. Its edges have a unique orientation $x\to xs$ with $s\in T$, since $1\ne-1$ in $\Z_k$. Thus $e(G)=Nt$. Let $D_2(G)=e(G)-\mc(G)$, the minimum number of monochromatic edges in a two-coloring.
+
+\panel{\key{Theorem 1.} Define $\ak=k/(2(k-1))$. Then
+\[
+ \boxed{\quad \lb\ \le\ \frac{D_2(G)}{e(G)}\ \le\ \frac1k\quad}
+ \qquad
+ \lb=
+ \begin{cases}
+ 0 & 0<\alpha\le 1/2,\\
+ 1-1/(2\alpha)& 1/2<\alpha<\ak,\\
+ 1/k & \ak\le\alpha\le1.
+ \end{cases}                                                     \tag{1}
+\]
+For each odd $k$ and every rational $\alpha\in(0,1]$, some connected cyclic Cayley graph attains the lower bound. In particular $\ak$ is the smallest universal density threshold for $D_2(G)=e(G)/k$.}
+
+The upper bound comes from the homomorphism to the cycle $C_k$. Fan, Lai and Zhou [1, Theorem 3.8] give the corresponding maximum-cut bound and study equality for edge-maximal graphs admitting such a homomorphism. Here the question is how many steps can be absent while the quotient cut remains optimal. We impose no edge-maximality or commutativity assumption.
+
+\key{Idea of the proof.} Fix a coloring and choose a step that produces as few monochromatic edges as possible. Repeating that step $k-2$ times leaves two positions to complete a cycle. The number of available completions forces the change of behavior at $\ak$. The same count works for arbitrary nonnegative weights on steps.
+
+\newpage
+\sectiontitle{2}{An inequality for products of steps}
+A word $(s_1,\ldots,s_k)\in T^k$ with $s_1\cdots s_k=\id$ gives a $k$-cycle starting at any $x\in\Gamma$. Indeed the partial products visit distinct quotient classes before returning. We call such a word a \emph{closed word}. A letter may occur more than once.
+
+\panel{\key{Lemma 2.} Suppose $t>M/2$. Let $c:T\to[0,\infty)$ satisfy $\sum_{i=1}^k c(s_i)\ge1$ for every closed word. Put $a=\min_T c$, $\bar c=t^{-1}\sum_{u\in T}c(u)$ and $b=1-M/(2t)$. If $a\le1/k$, then
+\[
+             \bar c\ \ge\ a+b(1-ka)=b+(1-kb)a .                   \tag{2}
+\]
+In all cases $\bar c\ge\min\{b,1/k\}$.}
+
+\proofstart Choose $s$ with $c(s)=a$ and write $g(u)=c(u)-a$. The map
+\[
+          v:F\longrightarrow F,\qquad v(u)=u^{-1}s^{-(k-2)}
+\]
+is a bijection. It is injective and its image has phase $-1-(k-2)=1\bmod k$. Hence $U=T\cap v^{-1}(T)$ has size at least $2t-M$. Each $u\in U$ completes $k-2$ copies of $s$ to the closed word with product $s^{k-2}u v(u)$. Therefore
+\[
+ 2\sum_{u\in T}g(u)
+ \ \ge\ \sum_{u\in U}\big(g(u)+g(v(u))\big)
+ \ \ge\ |U|(1-ka)\ \ge\ (2t-M)(1-ka).                           \tag{3}
+\]
+The first step uses injectivity and $g\ge0$, and the last uses $a\le1/k$. Division by $2t$ gives (2). Its right side interpolates between $b$ and $1/k$ as $a$ runs from zero to $1/k$. If $a>1/k$, then $\bar c\ge a>1/k$.\done
+
+\subt{Proof of the bounds in Theorem 1}
+Fix any coloring $\sigma:\Gamma\to\{-1,1\}$ and set
+\[
+      c(s)=N^{-1}|\{x:\sigma(x)=\sigma(xs)\}|.
+\]
+For each closed word the associated odd cycle has at least one monochromatic edge. Average over all starting vertices. Right multiplication by each fixed prefix permutes $\Gamma$, so the mean number is exactly $\sum_i c(s_i)$. The fraction of monochromatic edges in $G$ is $\bar c$.
+
+For $\alpha>1/2$, Lemma 2 proves the lower bound since $b\ge1/k$ precisely when $\alpha\ge\ak$. For smaller densities use nonnegativity. Coloring the successive quotient classes alternately leaves just the $Mt$ edges from class $k-1$ to class zero monochromatic. Hence $D_2(G)\le Mt=e(G)/k$.\done
+
+\newpage
+\sectiontitle{3}{Sharpness at every density}
+\subt{Connected cyclic examples}
+Fix a rational $0<\alpha\le1$. Choose an even $M$ with $t=\alpha M$ integral, and take $\Gamma=\Z_{kM}$ with $\pi$ given by reduction modulo $k$. We use additive notation here. Since $k$ is odd, exactly half the members of
+\[
+                 F=\{1,1+k,\ldots,1+(M-1)k\}
+\]
+are odd. Parity is well defined modulo $kM$. We always include $1$ in $T$, so the graph is connected.
+
+For $t\le M/2$, choose only odd steps. Parity cuts every edge. For $t>M/2$, include every odd member of $F$ and any $t-M/2$ even members. The parity coloring leaves precisely the fraction
+\[
+                        \frac{t-M/2}{t}=1-\frac{1}{2\alpha}
+\]
+monochromatic. The better of parity and the alternating quotient coloring attains (1). This proves the sharpness assertion, including the endpoint $\alpha=\ak$.\done
+
+\begin{center}
+\begin{tikzpicture}[x=11.5cm,y=14.5cm,font=\small]
+ \fill[teal!7] (.625,0) rectangle (1,.2);
+ \draw[slate!60,thin] (0,.242) -- (0,0) -- (1.035,0);
+ \draw[slate,dashed] (0,.2) -- (1,.2);
+ \draw[slate!55,densely dotted] (.5,0)--(.5,.2);
+ \draw[teal!75,dashed] (.625,0)--(.625,.2);
+ \draw[teal,very thick] (0,0)--(.5,0);
+ \draw[teal,very thick,domain=.5:.625,samples=60] plot (\x,{1-1/(2*\x)});
+ \draw[teal,very thick] (.625,.2)--(1,.2);
+ \draw[teal,fill=white,thick] (0,0) circle[radius=1.8pt];
+ \foreach \x/\y in {.5/0,.625/.2,1/.2}{\fill[teal] (\x,\y) circle[radius=2pt];}
+ \node[left] at (0,.2) {$1/5$};
+ \node[left] at (0,0) {$0$};
+ \node[below] at (.5,-.004) {$1/2$};
+ \node[below] at (.625,-.004) {$5/8$};
+ \node[below] at (1,-.004) {$1$};
+ \node[anchor=west,text=ink] at (0,.239) {$D_2(G)/e(G)$};
+ \node[anchor=west,text=ink] at (1.04,0) {$\alpha$};
+ \node[text=teal] at (.815,.113) {Equality forced};
+ \node[text=slate] at (.238,.104) {Bipartite examples};
+ \node[anchor=east,text=teal] at (.44,.158) {$1-1/(2\alpha)$};
+ \draw[teal,thin] (.44,.149) -- (.567,.118);
+\end{tikzpicture}
+\end{center}
+{\small\color{slate}\textbf{Figure 1.} For $k=5$ the solid curve is the smallest possible normalized deletion cost. The horizontal bound $1/5$ meets it at $5/8$. The zero-density endpoint is excluded.}
+
+\subt{The pentagon case}
+For $k=5$, $N=5M$ and $e(G)=\alpha N^2/5$. The graph is triangle-free since it maps to $C_5$. The quotient cut always gives $D_2(G)\le\alpha N^2/25$. When $\alpha\ge5/8$, Theorem 1 gives the exact identity
+\[
+                      D_2(G)=\frac{e(G)}5=\frac{\alpha N^2}{25}.
+\]
+Filling the missing edges between consecutive fibres gives the balanced blow-up of $C_5$. In this density range the number of edges added is $N^2/5-e(G)=5(N^2/25-D_2(G))$. This statement concerns graphs with the specified quotient and step set.
+
+\newpage
+\sectiontitle{4}{Equality between the two thresholds}
+The cyclic examples admit two natural cuts. In the open interval where the parity cut is better, equality actually forces a parity homomorphism.
+
+\panel{\key{Theorem 3.} Suppose $1/2<\alpha<\ak$. Then
+\[
+ D_2(G)/e(G)=1-1/(2\alpha)
+\]
+if and only if there is a homomorphism $\chi:\Gamma\to\Z_2$ with $\chi(K)=\Z_2$ and $F\cap\chi^{-1}(1)\subseteq T$. In this case the optimal coloring is unique up to interchanging the colors.}
+
+\proofstart Such a $\chi$ takes each value exactly $M/2$ times on $F$. Coloring by $\chi$ cuts all edges of precisely $M/2$ step types in $T$, attaining (1).
+
+Conversely, suppose equality holds and fix an optimal coloring $\sigma$. Use the notation of Section 2. Since $0<b<1/k$ and $\bar c=b$, inequality (2) forces $a=0$. In particular $\sigma(xs)=-\sigma(x)$ for every $x$. In (3) the first and last quantities both equal $2t-M$. Thus $|U|=2t-M$, and $c$ vanishes outside $U$ because equality in the first inequality leaves no positive terms on $T\setminus U$. There are at least $M-t$ steps that reverse the color everywhere.
+
+Let $H=\{h\in K:\sigma(xh)=\sigma(x)\text{ for all }x\}$. This is a subgroup by composition and inversion. The elements of $F$ reversing every color are exactly $sH$, since an element $u\in F$ reverses every color precisely when $s^{-1}u$ preserves every color. Hence
+\[
+               |H|\ge M-t>M/4 ,
+\]
+where $\alpha<\ak\le3/4$. Also $s^k\in K$ reverses all colors because $k$ is odd. Thus each coset $xK$ is balanced between the colors, and each $xH$ is monochromatic. Consequently $[K:H]$ is even and less than four, so it equals two.
+
+Every member of $K\setminus H=s^kH$ reverses all colors. As $K$ and $s$ generate $\Gamma$, each group element either preserves or reverses all colors. Recording these two actions as zero and one gives a homomorphism $\chi$ with $\sigma(x)=\sigma(\id)(-1)^{\chi(x)}$. Since $t(1-\bar c)=M/2$, all $M/2$ reversing elements of $F$ belong to $T$.
+
+Finally, two distinct such homomorphisms must restrict differently to $K$, since their difference otherwise factors through the odd quotient. Their joint image on $K$ is then $\Z_2^2$, so their reversing sets on $F$ have union of size $3M/4$. This exceeds $t$, proving uniqueness.\done
+
+\subt{What happens at the endpoint?}
+The open interval is essential for uniqueness. Take $M=2(k-1)$ and $t=k$ in Section 3, so $\alpha=\ak$. Both parity and the alternating quotient coloring are optimal. They give distinct cuts since parity splits the kernel into two equal sets while the quotient coloring is constant there. The graph is connected, so two colorings giving the same cut could differ only by a global color reversal.
+
+\newpage
+\sectiontitle{5}{Fractional cycle packings}
+A fractional $C_k$-packing assigns a nonnegative weight to each $k$-cycle so that the weights through any edge sum to at most one [2]. Let $\nu_k^*(G)$ be the maximum total weight. When every edge has load one, the packing is a fractional decomposition.
+
+\panel{\key{Theorem 4.} Under the hypotheses of Theorem 1,
+\[
+             e(G)\lb\ \le\ \nu_k^*(G)\ \le\ D_2(G).
+\]
+In particular, $\alpha\ge\ak$ guarantees a fractional $C_k$-decomposition. The universal threshold for this conclusion is sharp even among connected cyclic examples.}
+
+\proofstart Each odd cycle contains a monochromatic edge, so summing the weights over such edges gives the upper bound. For the lower bound put $L=\lb$ and assume $L>0$. For a closed word $w$, let $p_w\in\R^T$ count the occurrences of each step. We claim that the convex hull of these vectors contains a point $p$ with $p_s\le h=1/(tL)$ for all $s$.
+
+The hull is nonempty by the construction of $U$ in Lemma 2. On this compact hull minimize $\sum_s(p_s-h)_+^2$, where $x_+=\max(x,0)$. Set $z_s=(p_s-h)_+$ and suppose $z\ne0$. The derivative at zero along $p+\lambda(p_w-p)$ is $2z\cdot(p_w-p)\ge0$ by minimality. Thus
+\[
+             z\cdot p_w\ge z\cdot p=h\sum_s z_s+\sum_s z_s^2.
+\]
+Let $d=\min_w z\cdot p_w>0$. The weights $c(s)=z_s/d$ satisfy Lemma 2. Hence $\sum_s z_s\ge tLd$, contradicting $d>h\sum_s z_s$. This proves the claim.
+
+Use a convex representation of $p$ to sample a word with mean count vector $p$ and independently a uniform starting vertex. Give the resulting cycle distribution total mass $NtL$. Each occurrence of step $s$ traverses any fixed edge of type $s$ with probability $1/N$ conditional on the word. Thus the load there is $tL p_s\le1$. For $L=1/k$, the sum of loads is $e(G)$, forcing every load to be one. Sharpness follows from Section 3 and $\nu_k^*\le D_2$.\done
+
+\key{Strictly above the threshold.} In every optimal coloring, $c(s)=1/k$ for all steps. Indeed (2) with $b>1/k$ rules out $a<1/k$ when $\bar c=1/k$. Every closed word then has exactly one monochromatic edge at every start, by averaging. This accounts for every $k$-cycle, since $k$ signs $\pm1$ summing to zero modulo odd $k$ must all agree.
+
+\subt{References}
+{\small
+[1] S. Fan, H. Lai and J. Zhou. \href{https://doi.org/10.4236/am.2011.210176}{The maximum size of an edge cut and graph homomorphisms}. \emph{Applied Mathematics} \textbf{2} (2011), 1263--1269.
+
+[2] R. Yuster. \href{https://doi.org/10.1002/rsa.20048}{Integer and fractional packing of families of graphs}. \emph{Random Structures \& Algorithms} \textbf{26} (2005), 110--118.\par}
+\smallskip
+{\footnotesize\color{slate}AI was used in preparing this manuscript.\par}
+\end{document}
+
