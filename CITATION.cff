@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients"
+message: "If you refer to this research note, please cite it using the metadata below."
+type: generic
+authors:
+  - family-names: Zhu
+    given-names: Xiangpeng
+    affiliation: Beijing Institute of Technology
+repository-code: https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts
+url: https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/
+date-released: '2026-12-19'
+keywords:
+  - Cayley graph
+  - maximum cut
+  - graph homomorphisms
+  - fractional cycle decomposition
+  - extremal graph theory
+abstract: >-
+  Sharp density threshold for maximum cuts in Cayley graphs over odd cyclic
+  quotients, with equality rigidity via Z_2 homomorphisms and fractional
+  k-cycle decompositions above the threshold.
