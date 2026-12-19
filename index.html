@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</title>
+<meta name="author" content="Xiangpeng Zhu">
+<meta name="description" content="Research note by Xiangpeng Zhu (Beijing Institute of Technology) on maximum cuts in Cayley graphs over odd cyclic quotients.">
+<style>
+  :root {
+    --ink: #162f47;
+    --teal: #006857;
+    --slate: #455e6d;
+    --mist: #eff7f5;
+    --rule: #d8e3e0;
+    --bg: #fbfcfc;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Charter", "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.62;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+  .kicker {
+    font: 600 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(28px, 4.4vw, 40px);
+    line-height: 1.18;
+    font-weight: 700;
+    margin: 0 0 22px;
+    letter-spacing: -0.01em;
+  }
+  .byline {
+    font: 600 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--teal);
+    margin: 0;
+  }
+  .byline span { color: var(--slate); font-weight: 400; margin-left: .6em; }
+  .abstract {
+    margin: 30px 0 26px;
+    padding: 20px 24px;
+    background: var(--mist);
+    border-left: 3px solid var(--teal);
+    border-radius: 2px;
+    font-size: 17px;
+  }
+  .abstract strong { font-variant: small-caps; letter-spacing: .03em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 40px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font: 600 14px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: .01em;
+  }
+  .btn.primary { background: var(--teal); color: #fff; }
+  .btn.primary:hover { background: #005347; }
+  .btn.ghost { border: 1px solid var(--rule); color: var(--ink); background: #fff; }
+  .btn.ghost:hover { border-color: var(--teal); color: var(--teal); }
+  h2 {
+    font-size: 20px;
+    margin: 40px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 10px; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+  th { font: 600 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+  td:last-child, th:last-child { white-space: nowrap; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+  pre {
+    background: #f2f6f5;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  a { color: var(--teal); }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font: 13px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--slate);
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Research note · Working draft</p>
+  <h1>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</h1>
+  <p class="byline">Xiangpeng Zhu (朱翔鹏)<span>Beijing Institute of Technology</span></p>
+
+  <p class="abstract">
+    <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. The same argument gives a fractional decomposition into <em>k</em>-cycles above and at the threshold.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="./Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf">Read the PDF (5 pages)</a>
+    <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts/blob/main/source/odd-quotients.tex">LaTeX source</a>
+    <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub repository</a>
+  </div>
+
+  <h2>Main result</h2>
+  <p>
+    Let π : Γ → <b>Z</b><sub><em>k</em></sub> be a surjective homomorphism from a finite group, <em>k</em> ≥ 3 odd, with kernel <em>K</em> of order <em>M</em>, <em>N</em> = |Γ| = <em>kM</em>, and <em>F</em> = π<sup>−1</sup>(1). For a nonempty step set <em>T</em> ⊆ <em>F</em> with <em>t</em> = |<em>T</em>| = α<em>M</em>, set <em>G</em> = Cay(Γ, <em>T</em> ∪ <em>T</em><sup>−1</sup>) and <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>) − MaxCut(<em>G</em>). With α<sub><em>k</em></sub> = <em>k</em>/(2(<em>k</em> − 1)):
+  </p>
+  <table>
+    <thead><tr><th>density α</th><th>sharp value of <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>)</th></tr></thead>
+    <tbody>
+      <tr><td>0 &lt; α ≤ 1/2</td><td>0</td></tr>
+      <tr><td>1/2 &lt; α &lt; α<sub><em>k</em></sub></td><td>1 − 1/(2α)</td></tr>
+      <tr><td>α<sub><em>k</em></sub> ≤ α ≤ 1</td><td>1/<em>k</em></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Every rational α ∈ (0, 1] is attained by a connected cyclic Cayley graph, so α<sub><em>k</em></sub> is the smallest universal density threshold forcing <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/<em>k</em>. The note also contains a unit-demand inequality for products of steps, an equality-rigidity theorem characterizing optimal cuts by a homomorphism onto <b>Z</b><sub>2</sub>, and a fractional <em>C</em><sub><em>k</em></sub>-decomposition result with a sharp threshold.
+  </p>
+
+  <h2>Files</h2>
+  <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (5 pages)
+source/odd-quotients.tex                       LaTeX source (pdfLaTeX, TikZ)
+README.md                                      abstract, citation, build notes</pre>
+
+  <h2>Citation</h2>
+  <pre>@misc{zhu2026oddcyclic,
+  author = {Xiangpeng Zhu},
+  title  = {A Sharp Density Threshold for Maximum Cuts in Cayley Graphs
+            over Odd Cyclic Quotients},
+  year   = {2026},
+  note   = {Research note, Beijing Institute of Technology},
+  url    = {https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts}
+}</pre>
+
+  <h2>References</h2>
+  <ol>
+    <li>S. Fan, H. Lai and J. Zhou. The maximum size of an edge cut and graph homomorphisms. <em>Applied Mathematics</em> <b>2</b> (2011), 1263–1269.</li>
+    <li>R. Yuster. Integer and fractional packing of families of graphs. <em>Random Structures &amp; Algorithms</em> <b>26</b> (2005), 110–118.</li>
+  </ol>
+
+  <footer>
+    Research note · Working draft. AI was used in preparing this manuscript. This draft has not undergone independent expert review or peer review; no priority claim is made.
+  </footer>
+</main>
+</body>
+</html>
