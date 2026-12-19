@@ -5,141 +5,238 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</title>
 <meta name="author" content="Xiangpeng Zhu">
-<meta name="description" content="Research note by Xiangpeng Zhu (Beijing Institute of Technology) on maximum cuts in Cayley graphs over odd cyclic quotients.">
+<meta name="description" content="Research note by Xiangpeng Zhu (Beijing Institute of Technology): sharp density thresholds for maximum cuts in Cayley graphs over odd cyclic quotients, equality rigidity via Z_2 homomorphisms, and fractional k-cycle decompositions.">
+<meta name="keywords" content="Cayley graph, maximum cut, extremal graph theory, fractional cycle decomposition, graph homomorphisms">
+<link rel="canonical" href="https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients">
+<meta property="og:description" content="Sharp density threshold for maximum cuts in Cayley graphs over odd cyclic quotients. Xiangpeng Zhu, Beijing Institute of Technology.">
+<meta property="og:url" content="https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/">
+<meta property="og:image" content="https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --ink: #162f47;
     --teal: #006857;
+    --teal-dark: #005347;
     --slate: #455e6d;
     --mist: #eff7f5;
     --rule: #d8e3e0;
     --bg: #fbfcfc;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: "Charter", "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
     font-size: 18px;
-    line-height: 1.62;
+    line-height: 1.65;
   }
-  main {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 56px 24px 80px;
+  a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--teal-dark); }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar { border-bottom: 1px solid var(--rule); background: #fff; }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px 0; font: 500 13px/1.4 var(--sans);
   }
+  .topbar .brand { color: var(--slate); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+  .topbar nav { display: flex; gap: 18px; }
+  .topbar nav a { text-decoration: none; }
+  .topbar nav a:hover { text-decoration: underline; }
+
+  header.hero { padding: 52px 0 8px; }
   .kicker {
-    font: 600 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin: 0 0 18px;
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--teal); margin: 0 0 18px;
   }
   h1 {
-    font-size: clamp(28px, 4.4vw, 40px);
-    line-height: 1.18;
-    font-weight: 700;
-    margin: 0 0 22px;
-    letter-spacing: -0.01em;
+    font-size: clamp(28px, 4.6vw, 42px);
+    line-height: 1.16; font-weight: 700;
+    margin: 0 0 24px; letter-spacing: -0.015em;
   }
-  .byline {
-    font: 600 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--teal);
-    margin: 0;
-  }
+  .byline { font: 600 16px/1.5 var(--sans); color: var(--teal); margin: 0; }
   .byline span { color: var(--slate); font-weight: 400; margin-left: .6em; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .chips li {
+    font: 500 12px/1 var(--sans); color: var(--slate);
+    border: 1px solid var(--rule); border-radius: 999px;
+    padding: 6px 12px; background: #fff;
+  }
+
   .abstract {
-    margin: 30px 0 26px;
-    padding: 20px 24px;
-    background: var(--mist);
-    border-left: 3px solid var(--teal);
-    border-radius: 2px;
-    font-size: 17px;
+    margin: 30px 0 26px; padding: 20px 24px;
+    background: var(--mist); border-left: 3px solid var(--teal);
+    border-radius: 2px; font-size: 17px;
   }
   .abstract strong { font-variant: small-caps; letter-spacing: .03em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 40px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
   .btn {
-    display: inline-block;
-    padding: 10px 18px;
-    border-radius: 4px;
-    text-decoration: none;
-    font: 600 14px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    letter-spacing: .01em;
+    display: inline-block; padding: 11px 18px; border-radius: 4px;
+    text-decoration: none; font: 600 14px/1.2 var(--sans); letter-spacing: .01em;
   }
   .btn.primary { background: var(--teal); color: #fff; }
-  .btn.primary:hover { background: #005347; }
+  .btn.primary:hover { background: var(--teal-dark); }
   .btn.ghost { border: 1px solid var(--rule); color: var(--ink); background: #fff; }
   .btn.ghost:hover { border-color: var(--teal); color: var(--teal); }
-  h2 {
-    font-size: 20px;
-    margin: 40px 0 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--rule);
+  .meta-line { font: 13px/1.6 var(--sans); color: var(--slate); margin: 12px 0 0; }
+
+  h2 { font-size: 21px; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  h2 .anchor { color: var(--rule); text-decoration: none; font-weight: 400; margin-left: .4em; font-size: 16px; }
+  h2:hover .anchor { color: var(--teal); }
+
+  .theorem {
+    background: #fff; border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal); border-radius: 4px;
+    padding: 18px 22px; margin: 18px 0;
   }
-  table { width: 100%; border-collapse: collapse; margin: 16px 0 10px; font-size: 16px; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
-  th { font: 600 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+  .theorem .label { font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 8px; }
+  .theorem p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+  tbody tr:last-child td { border-bottom: 0; }
+  th { font: 600 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
   td:last-child, th:last-child { white-space: nowrap; }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+  .note { font: 13.5px/1.6 var(--sans); color: var(--slate); }
+
+  ul.points { padding-left: 0; list-style: none; margin: 12px 0; }
+  ul.points li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--rule); position: relative; }
+  ul.points li::before { content: ""; position: absolute; left: 2px; top: 24px; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  ul.points strong { font-weight: 700; }
+  ul.points .tag { font: 600 11px/1 var(--sans); color: var(--teal); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
   pre {
-    background: #f2f6f5;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 14px 16px;
-    overflow-x: auto;
-    line-height: 1.5;
+    background: #f2f6f5; border: 1px solid var(--rule); border-radius: 4px;
+    padding: 14px 16px; overflow-x: auto; line-height: 1.5;
   }
-  a { color: var(--teal); }
+  code, pre { font-family: var(--mono); font-size: 13.5px; }
+  .cite-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .copy {
+    cursor: pointer; font: 600 12px/1 var(--sans);
+    border: 1px solid var(--rule); background: #fff; color: var(--slate);
+    border-radius: 4px; padding: 8px 12px;
+  }
+  .copy:hover { border-color: var(--teal); color: var(--teal); }
+  .cite-label { font: 600 12px/1 var(--sans); color: var(--slate); letter-spacing: .08em; text-transform: uppercase; }
+  ol.refs { padding-left: 22px; font-size: 16.5px; }
+  ol.refs li { margin: 8px 0; }
+
   footer {
-    margin-top: 48px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-    font: 13px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--slate);
+    margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font: 13px/1.6 var(--sans); color: var(--slate);
+  }
+  footer p { margin: 6px 0; }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .topbar-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .abstract { padding: 16px 18px; }
+    td:last-child, th:last-child { white-space: normal; }
   }
 </style>
 </head>
 <body>
-<main>
-  <p class="kicker">Research note · Working draft</p>
-  <h1>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</h1>
-  <p class="byline">Xiangpeng Zhu<span>Beijing Institute of Technology</span></p>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">Xiangpeng Zhu · Research notes</span>
+    <nav>
+      <a href="./Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf">PDF</a>
+      <a href="#main-result">Main result</a>
+      <a href="#citation">Cite</a>
+      <a href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">Research note · 5 pages · 2026</p>
+    <h1>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</h1>
+    <p class="byline">Xiangpeng Zhu<span>Beijing Institute of Technology</span></p>
+    <ul class="chips">
+      <li>Cayley graphs</li>
+      <li>Maximum cut</li>
+      <li>Graph homomorphisms</li>
+      <li>Fractional cycle decomposition</li>
+      <li>Extremal graph theory</li>
+    </ul>
+  </header>
 
   <p class="abstract">
     <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. The same argument gives a fractional decomposition into <em>k</em>-cycles above and at the threshold.
   </p>
 
   <div class="actions">
-    <a class="btn primary" href="./Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf">Read the PDF (5 pages)</a>
+    <a class="btn primary" href="./Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf">Read the PDF</a>
     <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts/blob/main/source/odd-quotients.tex">LaTeX source</a>
     <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub repository</a>
   </div>
+  <p class="meta-line">Working draft · pdfLaTeX source included · AI was used in preparing this manuscript.</p>
 
-  <h2>Main result</h2>
-  <p>
-    Let π : Γ → <b>Z</b><sub><em>k</em></sub> be a surjective homomorphism from a finite group, <em>k</em> ≥ 3 odd, with kernel <em>K</em> of order <em>M</em>, <em>N</em> = |Γ| = <em>kM</em>, and <em>F</em> = π<sup>−1</sup>(1). For a nonempty step set <em>T</em> ⊆ <em>F</em> with <em>t</em> = |<em>T</em>| = α<em>M</em>, set <em>G</em> = Cay(Γ, <em>T</em> ∪ <em>T</em><sup>−1</sup>) and <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>) − MaxCut(<em>G</em>). With α<sub><em>k</em></sub> = <em>k</em>/(2(<em>k</em> − 1)):
-  </p>
-  <table>
-    <thead><tr><th>density α</th><th>sharp value of <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>)</th></tr></thead>
-    <tbody>
-      <tr><td>0 &lt; α ≤ 1/2</td><td>0</td></tr>
-      <tr><td>1/2 &lt; α &lt; α<sub><em>k</em></sub></td><td>1 − 1/(2α)</td></tr>
-      <tr><td>α<sub><em>k</em></sub> ≤ α ≤ 1</td><td>1/<em>k</em></td></tr>
-    </tbody>
-  </table>
-  <p>
-    Every rational α ∈ (0, 1] is attained by a connected cyclic Cayley graph, so α<sub><em>k</em></sub> is the smallest universal density threshold forcing <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/<em>k</em>. The note also contains a unit-demand inequality for products of steps, an equality-rigidity theorem characterizing optimal cuts by a homomorphism onto <b>Z</b><sub>2</sub>, and a fractional <em>C</em><sub><em>k</em></sub>-decomposition result with a sharp threshold.
-  </p>
+  <section id="main-result">
+    <h2>Main result<a class="anchor" href="#main-result">#</a></h2>
+    <div class="theorem">
+      <span class="label">Theorem 1</span>
+      <p>
+        Let π : Γ → <b>Z</b><sub><em>k</em></sub> be a surjective homomorphism from a finite group, <em>k</em> ≥ 3 odd, with kernel <em>K</em> of order <em>M</em>, <em>N</em> = |Γ| = <em>kM</em>, and <em>F</em> = π<sup>−1</sup>(1). For a nonempty step set <em>T</em> ⊆ <em>F</em> with <em>t</em> = |<em>T</em>| = α<em>M</em>, set <em>G</em> = Cay(Γ, <em>T</em> ∪ <em>T</em><sup>−1</sup>) and <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>) − MaxCut(<em>G</em>). With α<sub><em>k</em></sub> = <em>k</em>/(2(<em>k</em> − 1)):
+      </p>
+      <table>
+        <thead><tr><th>density α</th><th>sharp value of <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>)</th></tr></thead>
+        <tbody>
+          <tr><td>0 &lt; α ≤ 1/2</td><td>0</td></tr>
+          <tr><td>1/2 &lt; α &lt; α<sub><em>k</em></sub></td><td>1 − 1/(2α)</td></tr>
+          <tr><td>α<sub><em>k</em></sub> ≤ α ≤ 1</td><td>1/<em>k</em></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Every rational α ∈ (0, 1] is attained by a connected cyclic Cayley graph, so α<sub><em>k</em></sub> is the smallest universal density threshold forcing <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/<em>k</em>.
+      </p>
+    </div>
+    <p class="note">For <em>k</em> = 5 the threshold is 5/8: the minimum normalized deletion cost is 1 − 1/(2α) below 5/8 and 1/5 above it, so parity-colored blow-ups of <em>C</em><sub>5</sub> meet the identity <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/5.</p>
+  </section>
 
-  <h2>Files</h2>
-  <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (5 pages)
+  <section id="contents">
+    <h2>What the note contains<a class="anchor" href="#contents">#</a></h2>
+    <ul class="points">
+      <li>
+        <span class="tag">Lemma 2 · Unit-demand inequality</span>
+        <strong>A weighted averaging over closed words.</strong> If every closed word has total weight at least 1, the average step weight obeys a linear bound in its minimum — this single inequality drives the change of behaviour at α<sub><em>k</em></sub>.
+      </li>
+      <li>
+        <span class="tag">Theorem 3 · Equality rigidity</span>
+        <strong>Optimal cuts are forced to be parity homomorphisms.</strong> For 1/2 &lt; α &lt; α<sub><em>k</em></sub>, equality holds iff there is χ : Γ → <b>Z</b><sub>2</sub> with χ(<em>K</em>) = <b>Z</b><sub>2</sub> and <em>F</em> ∩ χ<sup>−1</sup>(1) ⊆ <em>T</em>; the optimal coloring is unique up to swapping colors. The endpoint α = α<sub><em>k</em></sub> is genuinely exceptional.
+      </li>
+      <li>
+        <span class="tag">Theorem 4 · Fractional packings</span>
+        <strong><em>e</em>(<em>G</em>)<em>L</em><sub><em>k</em></sub>(α) ≤ ν*<sub><em>k</em></sub>(<em>G</em>) ≤ <em>D</em><sub>2</sub>(<em>G</em>).</strong> Above and at the threshold this yields a fractional <em>C</em><sub><em>k</em></sub>-decomposition; the threshold is sharp even among connected cyclic examples.
+      </li>
+    </ul>
+  </section>
+
+  <section id="files">
+    <h2>Files<a class="anchor" href="#files">#</a></h2>
+    <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (5 pages)
 source/odd-quotients.tex                       LaTeX source (pdfLaTeX, TikZ)
-README.md                                      abstract, citation, build notes</pre>
+index.html                                     this landing page (GitHub Pages)
+README.md                                      abstract, results, citation
+CITATION.cff                                   GitHub "Cite this repository"</pre>
+  </section>
 
-  <h2>Citation</h2>
-  <pre>@misc{zhu2026oddcyclic,
+  <section id="citation">
+    <h2>Citation<a class="anchor" href="#citation">#</a></h2>
+    <p>If you refer to this note, please cite the current version:</p>
+    <div class="cite-head">
+      <span class="cite-label">BibTeX</span>
+      <button class="copy" type="button" onclick="copyBib()">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{zhu2026oddcyclic,
   author = {Xiangpeng Zhu},
   title  = {A Sharp Density Threshold for Maximum Cuts in Cayley Graphs
             over Odd Cyclic Quotients},
@@ -147,16 +244,31 @@ README.md                                      abstract, citation, build notes</
   note   = {Research note, Beijing Institute of Technology},
   url    = {https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts}
 }</pre>
+  </section>
 
-  <h2>References</h2>
-  <ol>
-    <li>S. Fan, H. Lai and J. Zhou. The maximum size of an edge cut and graph homomorphisms. <em>Applied Mathematics</em> <b>2</b> (2011), 1263–1269.</li>
-    <li>R. Yuster. Integer and fractional packing of families of graphs. <em>Random Structures &amp; Algorithms</em> <b>26</b> (2005), 110–118.</li>
-  </ol>
+  <section id="references">
+    <h2>References<a class="anchor" href="#references">#</a></h2>
+    <ol class="refs">
+      <li>S. Fan, H. Lai and J. Zhou. <a href="https://doi.org/10.4236/am.2011.210176">The maximum size of an edge cut and graph homomorphisms</a>. <em>Applied Mathematics</em> <b>2</b> (2011), 1263–1269.</li>
+      <li>R. Yuster. <a href="https://doi.org/10.1002/rsa.20048">Integer and fractional packing of families of graphs</a>. <em>Random Structures &amp; Algorithms</em> <b>26</b> (2005), 110–118.</li>
+    </ol>
+  </section>
 
   <footer>
-    Research note · Working draft. AI was used in preparing this manuscript. This draft has not undergone independent expert review or peer review; no priority claim is made.
+    <p>Research note · Working draft. AI was used in preparing this manuscript. This draft has not undergone independent expert review or peer review.</p>
+    <p>Hosted on <a href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub</a> · Served by GitHub Pages</p>
   </footer>
 </main>
+
+<script>
+function copyBib() {
+  var text = document.getElementById("bibtex").innerText;
+  var btn = document.querySelector(".copy");
+  navigator.clipboard.writeText(text).then(function () {
+    btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1600);
+  });
+}
+</script>
 </body>
 </html>
