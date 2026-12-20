@@ -7,7 +7,7 @@ authors:
     affiliation: Beijing Institute of Technology
 repository-code: https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts
 url: https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/
-version: "1.1"
+version: "1.2"
 date-released: '2026-12-20'
 keywords:
   - Cayley graph
@@ -19,7 +19,8 @@ abstract: >-
   Sharp density threshold for maximum cuts in Cayley graphs over odd cyclic
   quotients, with equality rigidity via Z_2 homomorphisms and fractional
   k-cycle decompositions using at most |T| translation orbits at and above
-  the threshold.
+  the threshold. Actual closed-word completion counts refine the bound and
+  can certify the exact formula below the universal density threshold.
 
 preferred-citation:
   type: unpublished
@@ -29,5 +30,5 @@ preferred-citation:
       given-names: Xiangpeng
       affiliation: Beijing Institute of Technology
   year: 2026
-  notes: "Working draft v1.1, Beijing Institute of Technology"
+  notes: "Working draft v1.2, Beijing Institute of Technology"
   url: https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/
