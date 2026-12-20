@@ -76,9 +76,30 @@ def check(name, V, mul, k, phase):
         D = int(a.min())
         # b is twice the sharp lower bound on the number of deleted edges.
         b = max(0, min(n * (2 * t - M), 2 * M * t))
-        assert b <= 2 * D <= 2 * M * t
+        # Corollary 6 retains the actual completions for each s.
+        counts = []
+        T = [F[i] for i in J]
+        for s in T:
+            prefix = V[0]
+            for _ in range(k - 2):
+                prefix = mul(prefix, s)
+            counts.append(
+                sum(mul(mul(prefix, u), v) == V[0] for u, v in product(T, repeat=2))
+            )
+        # local_b is twice e(G) B(T).
+        local_b = min(n * min(counts), 2 * M * t)
+        assert b <= local_b <= 2 * D <= 2 * M * t
+        if local_b > b:
+            stats["locally_improved"] += 1
+            if local_b == 2 * M * t:
+                stats["earlier_exact"] += 1
+        if local_b:
+            packing(T, k, mul, V[0], n, local_b)
         if b:
-            packing([F[i] for i in J], k, mul, V[0], n, b)
+            stats["density_packing"] += 1
+        if name == "cyclic" and n == 20 and k == 5 and T == [1, 16]:
+            assert counts == [2, 1] and D == 8 and local_b == 16
+            stats["pentagon_example"] += 1
         stats["instances"] += 1
         if name != "cyclic":
             stats["nonabelian"] += 1
@@ -132,7 +153,8 @@ def direct(x, y):
 
 check("S3 x Z3", V, direct, 3, lambda x: x[2])
 expected = dict(
-    instances=237, nonabelian=78, intermediate=43, rigid=6, strict=45, packing=96
+    instances=237, nonabelian=78, intermediate=43, rigid=6, strict=45, packing=165,
+    density_packing=96, locally_improved=71, earlier_exact=35, pentagon_example=1
 )
 assert stats == expected, stats
 for key in expected:
