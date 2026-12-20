@@ -157,7 +157,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <p class="kicker">Research note · 5 pages · 2026</p>
+    <p class="kicker">Research note · v1.1 · 6 pages · 20 December 2026</p>
     <h1>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</h1>
     <p class="byline">Xiangpeng Zhu<span>Beijing Institute of Technology</span></p>
     <ul class="chips">
@@ -170,7 +170,7 @@
   </header>
 
   <p class="abstract">
-    <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. The same argument gives a fractional decomposition into <em>k</em>-cycles above and at the threshold.
+    <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. At and above the threshold we obtain a fractional decomposition into <em>k</em>-cycles using at most |<em>T</em>| translation orbits, where <em>T</em> is the forward step set.
   </p>
 
   <div class="actions">
@@ -178,7 +178,7 @@
     <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts/blob/main/source/odd-quotients.tex">LaTeX source</a>
     <a class="btn ghost" href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub repository</a>
   </div>
-  <p class="meta-line">Working draft · pdfLaTeX source included · AI was used in preparing this manuscript.</p>
+  <p class="meta-line">Working draft · pdfLaTeX source and finite checks included</p>
 
   <section id="main-result">
     <h2>Main result<a class="anchor" href="#main-result">#</a></h2>
@@ -187,8 +187,9 @@
       <p>
         Let π : Γ → <b>Z</b><sub><em>k</em></sub> be a surjective homomorphism from a finite group, <em>k</em> ≥ 3 odd, with kernel <em>K</em> of order <em>M</em>, <em>N</em> = |Γ| = <em>kM</em>, and <em>F</em> = π<sup>−1</sup>(1). For a nonempty step set <em>T</em> ⊆ <em>F</em> with <em>t</em> = |<em>T</em>| = α<em>M</em>, set <em>G</em> = Cay(Γ, <em>T</em> ∪ <em>T</em><sup>−1</sup>) and <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>) − MaxCut(<em>G</em>). With α<sub><em>k</em></sub> = <em>k</em>/(2(<em>k</em> − 1)):
       </p>
+      <p>The last column gives the smallest possible ratio at each density. Every graph in this class also satisfies <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>) ≤ 1/<em>k</em>.</p>
       <table>
-        <thead><tr><th>density α</th><th>sharp value of <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>)</th></tr></thead>
+        <thead><tr><th>density α</th><th>sharp lower bound for <em>D</em><sub>2</sub>(<em>G</em>)/<em>e</em>(<em>G</em>)</th></tr></thead>
         <tbody>
           <tr><td>0 &lt; α ≤ 1/2</td><td>0</td></tr>
           <tr><td>1/2 &lt; α &lt; α<sub><em>k</em></sub></td><td>1 − 1/(2α)</td></tr>
@@ -196,10 +197,10 @@
         </tbody>
       </table>
       <p>
-        Every rational α ∈ (0, 1] is attained by a connected cyclic Cayley graph, so α<sub><em>k</em></sub> is the smallest universal density threshold forcing <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/<em>k</em>.
+        For every rational α ∈ (0, 1], some connected cyclic Cayley graph attains the lower bound, so α<sub><em>k</em></sub> is the smallest universal density threshold forcing <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/<em>k</em>.
       </p>
     </div>
-    <p class="note">For <em>k</em> = 5 the threshold is 5/8: the minimum normalized deletion cost is 1 − 1/(2α) below 5/8 and 1/5 above it, so parity-colored blow-ups of <em>C</em><sub>5</sub> meet the identity <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/5.</p>
+    <p class="note">For <em>k</em> = 5, the sharp lower bound is 0 for 0 &lt; α ≤ 1/2 and 1 − 1/(2α) for 1/2 &lt; α &lt; 5/8. For α ≥ 5/8, every graph in this class satisfies <em>D</em><sub>2</sub>(<em>G</em>) = <em>e</em>(<em>G</em>)/5.</p>
   </section>
 
   <section id="contents">
@@ -207,23 +208,30 @@
     <ul class="points">
       <li>
         <span class="tag">Lemma 2 · Unit-demand inequality</span>
-        <strong>A weighted averaging over closed words.</strong> If every closed word has total weight at least 1, the average step weight obeys a linear bound in its minimum — this single inequality drives the change of behaviour at α<sub><em>k</em></sub>.
+        <strong>A weighted inequality for closed words.</strong> If every closed word has total weight at least 1, the average step weight obeys a linear bound in its minimum — this single inequality drives the change of behaviour at α<sub><em>k</em></sub>.
       </li>
       <li>
         <span class="tag">Theorem 3 · Equality rigidity</span>
-        <strong>Optimal cuts are forced to be parity homomorphisms.</strong> For 1/2 &lt; α &lt; α<sub><em>k</em></sub>, equality holds iff there is χ : Γ → <b>Z</b><sub>2</sub> with χ(<em>K</em>) = <b>Z</b><sub>2</sub> and <em>F</em> ∩ χ<sup>−1</sup>(1) ⊆ <em>T</em>; the optimal coloring is unique up to swapping colors. The endpoint α = α<sub><em>k</em></sub> is genuinely exceptional.
+        <strong>Equality in the intermediate range forces a parity coloring.</strong> For 1/2 &lt; α &lt; α<sub><em>k</em></sub>, equality holds iff there is χ : Γ → <b>Z</b><sub>2</sub> with χ(<em>K</em>) = <b>Z</b><sub>2</sub> and <em>F</em> ∩ χ<sup>−1</sup>(1) ⊆ <em>T</em>. In this case the optimal coloring is unique up to swapping colors. The endpoint α = α<sub><em>k</em></sub> is genuinely exceptional.
       </li>
       <li>
         <span class="tag">Theorem 4 · Fractional packings</span>
-        <strong><em>e</em>(<em>G</em>)<em>L</em><sub><em>k</em></sub>(α) ≤ ν*<sub><em>k</em></sub>(<em>G</em>) ≤ <em>D</em><sub>2</sub>(<em>G</em>).</strong> Above and at the threshold this yields a fractional <em>C</em><sub><em>k</em></sub>-decomposition; the threshold is sharp even among connected cyclic examples.
+        <strong><em>e</em>(<em>G</em>)<em>L</em><sub><em>k</em></sub>(α) ≤ ν*<sub><em>k</em></sub>(<em>G</em>) ≤ <em>D</em><sub>2</sub>(<em>G</em>).</strong> At and above the threshold this yields a fractional decomposition into <em>k</em>-cycles. The threshold is sharp even among connected cyclic examples.
+      </li>
+      <li>
+        <span class="tag">Corollary 5 · Translation orbits</span>
+        <strong>At most |<em>T</em>| orbits suffice.</strong> A fractional packing of weight <em>e</em>(<em>G</em>)<em>L</em><sub><em>k</em></sub>(α) can be built by translating at most |<em>T</em>| closed words.
       </li>
     </ul>
+    <p class="note">For <em>k</em> = 3, the sharp threshold is 3<em>M</em>/4 in this Cayley family. For triangle-divisible balanced tripartite graphs in general, <a href="https://arxiv.org/abs/2609.31758">He and Cheng</a> prove that partite minimum degree 4<em>M</em>/5 suffices.</p>
   </section>
 
   <section id="files">
     <h2>Files<a class="anchor" href="#files">#</a></h2>
-    <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (5 pages)
+    <p><a href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts/blob/main/check_cuts.py">Verification code</a> covers 237 finite instances, including 78 on nonabelian groups. The proofs are independent of the computation.</p>
+    <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (6 pages)
 source/odd-quotients.tex                       LaTeX source (pdfLaTeX, TikZ)
+check_cuts.py                                 finite checks
 index.html                                     this landing page (GitHub Pages)
 README.md                                      abstract, results, citation
 CITATION.cff                                   GitHub "Cite this repository"</pre>
@@ -236,13 +244,12 @@ CITATION.cff                                   GitHub "Cite this repository"</pr
       <span class="cite-label">BibTeX</span>
       <button class="copy" type="button" onclick="copyBib()">Copy BibTeX</button>
     </div>
-    <pre id="bibtex">@misc{zhu2026oddcyclic,
+    <pre id="bibtex">@unpublished{zhu2026oddcyclic,
   author = {Xiangpeng Zhu},
-  title  = {A Sharp Density Threshold for Maximum Cuts in Cayley Graphs
-            over Odd Cyclic Quotients},
+  title  = {A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients},
   year   = {2026},
-  note   = {Research note, Beijing Institute of Technology},
-  url    = {https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts}
+  note   = {Working draft v1.1, Beijing Institute of Technology},
+  url    = {https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/}
 }</pre>
   </section>
 
@@ -251,11 +258,12 @@ CITATION.cff                                   GitHub "Cite this repository"</pr
     <ol class="refs">
       <li>S. Fan, H. Lai and J. Zhou. <a href="https://doi.org/10.4236/am.2011.210176">The maximum size of an edge cut and graph homomorphisms</a>. <em>Applied Mathematics</em> <b>2</b> (2011), 1263–1269.</li>
       <li>R. Yuster. <a href="https://doi.org/10.1002/rsa.20048">Integer and fractional packing of families of graphs</a>. <em>Random Structures &amp; Algorithms</em> <b>26</b> (2005), 110–118.</li>
+      <li>H. He and G. Cheng. <a href="https://arxiv.org/abs/2609.31758">Fractional Triangle Decompositions at Partite Minimum Degree 4<em>n</em>/5</a>. Preprint, arXiv:2609.31758 (2026).</li>
     </ol>
   </section>
 
   <footer>
-    <p>Research note · Working draft. AI was used in preparing this manuscript. This draft has not undergone independent expert review or peer review.</p>
+    <p>Research note · Working draft. AI assistance contributed to the mathematical arguments, verification code, and writing. This working draft has not undergone independent expert review or peer review.</p>
     <p>Hosted on <a href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts">GitHub</a> · Served by GitHub Pages</p>
   </footer>
 </main>
