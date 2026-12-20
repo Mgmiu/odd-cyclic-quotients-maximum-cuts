@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Maximum cuts in Cayley graphs}}
 \fancyhead[R]{\small\color{teal}\textsc{Odd cyclic quotients}}
-\fancyfoot[L]{\footnotesize\color{slate}\textsc{Research note}\enspace$\cdot$\enspace Working draft}
+\fancyfoot[L]{\footnotesize\color{slate}\textsc{Research note}\enspace$\cdot$\enspace Working draft v1.1\enspace$\cdot$\enspace 20 December 2026}
 \fancyfoot[R]{\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
@@ -38,7 +38,7 @@ in Cayley Graphs over Odd Cyclic Quotients\par}
 \medskip
 {\large\bfseries\color{teal}Xiangpeng Zhu}\quad{\normalsize\color{slate}Beijing Institute of Technology}\par
 \smallskip
-\textbf{Abstract.} Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order $k$. If the forward steps occupy at least $k/(2k-2)$ of their coset, the maximum cut contains exactly $(1-1/k)$ of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto $\Z_2$. The same argument gives a fractional decomposition into $k$-cycles above and at the threshold.
+\textbf{Abstract.} Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order $k$. If the forward steps occupy at least $k/(2k-2)$ of their coset, the maximum cut contains exactly $(1-1/k)$ of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto $\Z_2$. At and above the threshold we obtain a fractional decomposition into $k$-cycles using at most $|T|$ translation orbits, where $T$ is the forward step set.
 
 \subt{1 \quad The problem and the result}
 Let $\pi:\Gamma\to\Z_k$ be a surjective homomorphism from a finite group, with $k\ge3$ odd. We write $\Gamma$ multiplicatively and $\Z_k$ additively. Set
@@ -144,6 +144,8 @@ For $k=5$, $N=5M$ and $e(G)=\alpha N^2/5$. The graph is triangle-free since it m
 \]
 Filling the missing edges between consecutive fibres gives the balanced blow-up of $C_5$. In this density range the number of edges added is $N^2/5-e(G)=5(N^2/25-D_2(G))$. This statement concerns graphs with the specified quotient and step set.
 
+\key{Why the lower bound need not be an identity.} At $\alpha=1/3$ take reduction modulo five. In $\Z_{15}$ the set $T=\{1\}$ gives $C_{15}$, with deletion ratio $1/15$. In $\Z_{30}$ the set $T=\{1,11\}$ gives a connected bipartite graph by parity, with ratio zero.
+
 \newpage
 \sectiontitle{4}{Equality between the two thresholds}
 The cyclic examples admit two natural cuts. In the open interval where the parity cut is better, equality actually forces a parity homomorphism.
@@ -162,7 +164,7 @@ Let $H=\{h\in K:\sigma(xh)=\sigma(x)\text{ for all }x\}$. This is a subgroup by 
 \[
                |H|\ge M-t>M/4 ,
 \]
-where $\alpha<\ak\le3/4$. Also $s^k\in K$ reverses all colors because $k$ is odd. Thus each coset $xK$ is balanced between the colors, and each $xH$ is monochromatic. Consequently $[K:H]$ is even and less than four, so it equals two.
+where $\alpha<\ak\le3/4$. Also $s^k\in K$ reverses all colors because $k$ is odd. Right multiplication by $s^k$ exchanges the color classes within each coset $xK$. Each such coset is therefore balanced and splits into monochromatic $H$-cosets of equal size. Consequently $[K:H]$ is even and less than four, so it equals two.
 
 Every member of $K\setminus H=s^kH$ reverses all colors. As $K$ and $s$ generate $\Gamma$, each group element either preserves or reverses all colors. Recording these two actions as zero and one gives a homomorphism $\chi$ with $\sigma(x)=\sigma(\id)(-1)^{\chi(x)}$. Since $t(1-\bar c)=M/2$, all $M/2$ reversing elements of $F$ belong to $T$.
 
@@ -193,12 +195,59 @@ Use a convex representation of $p$ to sample a word with mean count vector $p$ a
 
 \key{Strictly above the threshold.} In every optimal coloring, $c(s)=1/k$ for all steps. Indeed (2) with $b>1/k$ rules out $a<1/k$ when $\bar c=1/k$. Every closed word then has exactly one monochromatic edge at every start, by averaging. This accounts for every $k$-cycle, since $k$ signs $\pm1$ summing to zero modulo odd $k$ must all agree.
 
+\subt{The tripartite case}
+When $k=3$, each of the three fibres has size $M$ and every vertex has $t$ neighbors in each other fibre. The graph has $3Mt$ edges and satisfies the triangle-divisibility conditions. He and Cheng [3] prove that partite minimum degree at least $4M/5$ suffices for a fractional triangle decomposition in triangle-divisible balanced tripartite graphs. For the Cayley graphs considered here, Theorem 4 gives the sharp threshold $3M/4$.
+
+\newpage
+\sectiontitle{6}{Few translation orbits suffice}
+\key{Corollary 5.} Under the hypotheses of Theorem 1 there is a fractional
+$C_k$-packing of total weight $e(G)L_k(\alpha)$ obtained from at most
+$t=|T|$ closed words by translating their starting vertices. Each word
+can be taken to have the form
+\[
+   (\underbrace{s,\ldots,s}_{k-2},u,v),
+   \qquad s,u,v\in T,\qquad v=u^{-1}s^{-(k-2)}.
+\]
+In particular, if $\alpha\ge\alpha_k$, a fractional decomposition exists
+using at most $t$ translation orbits of cycles.
+
+\proofstart The zero bound is immediate. Otherwise $t>M/2$. Write
+$\mathcal W_0$ for the family displayed above. For each $s$, at least
+$2t-M$ choices of $u$ give $v\in T$ by the bijection in Lemma 2.
+The proof of that lemma tests only words in $\mathcal W_0$, even though
+the minimizing letter $s$ can depend on the weights. Thus its conclusion
+still holds when the covering inequalities are imposed only on
+$\mathcal W_0$. The convex minimization in Theorem 4, now over the hull
+of occurrence vectors of these words alone, gives a point $p$ with
+$p_s\le 1/(tL_k(\alpha))$ for each $s$.
+
+All occurrence vectors have coordinate sum $k$. If a representation
+$p=\sum_{i=1}^r\lambda_i p_{w_i}$ with positive coefficients summing
+to one uses $r>t$ vectors, there is a nonzero linear dependence
+$\sum_i b_i p_{w_i}=0$ in $\R^T$. Summing coordinates gives
+$\sum_i b_i=0$. Set $\theta=\min_{b_i>0}\lambda_i/b_i$ and replace
+$\lambda_i$ by $\lambda_i-\theta b_i$. This keeps the coefficients
+nonnegative, preserves both their sum and $p$, and makes at least one
+coefficient zero. Iteration yields at most $t$ words. As in Theorem 4,
+choose a uniform starting vertex for each sampled word. The resulting
+cycles from that word form one orbit under left translation, with
+coincident cycles receiving the sum of their weights. The loads are
+unchanged, giving the desired packing.\done
+
+\key{Sharpness for packings at every density.}
+For every rational $\alpha\in(0,1]$, the connected cyclic examples
+of Section 3 attain $D_2(G)=e(G)L_k(\alpha)$. Both inequalities of
+Theorem 4 therefore become equalities on those same graphs. In
+particular $L_k(\alpha)$ is also the sharp lower bound for
+$\nu_k^*(G)/e(G)$ at every attainable density.
+
 \subt{References}
 {\small
 [1] S. Fan, H. Lai and J. Zhou. \href{https://doi.org/10.4236/am.2011.210176}{The maximum size of an edge cut and graph homomorphisms}. \emph{Applied Mathematics} \textbf{2} (2011), 1263--1269.
 
-[2] R. Yuster. \href{https://doi.org/10.1002/rsa.20048}{Integer and fractional packing of families of graphs}. \emph{Random Structures \& Algorithms} \textbf{26} (2005), 110--118.\par}
-\smallskip
-{\footnotesize\color{slate}AI was used in preparing this manuscript.\par}
-\end{document}
+[2] R. Yuster. \href{https://doi.org/10.1002/rsa.20048}{Integer and fractional packing of families of graphs}. \emph{Random Structures \& Algorithms} \textbf{26} (2005), 110--118.
 
+[3] H. He and G. Cheng. \href{https://arxiv.org/abs/2609.31758}{Fractional triangle decompositions at partite minimum degree $4n/5$}. Preprint, arXiv:2609.31758 (2026).\par}
+\smallskip
+{\footnotesize\color{slate}AI assistance contributed to the mathematical arguments, verification code, and writing. This working draft has not undergone independent expert review or peer review.\par}
+\end{document}
