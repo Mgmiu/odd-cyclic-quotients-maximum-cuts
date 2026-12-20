@@ -157,7 +157,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <p class="kicker">Research note · v1.1 · 6 pages · 20 December 2026</p>
+    <p class="kicker">Research note · v1.2 · 8 pages · 20 December 2026</p>
     <h1>A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients</h1>
     <p class="byline">Xiangpeng Zhu<span>Beijing Institute of Technology</span></p>
     <ul class="chips">
@@ -170,7 +170,7 @@
   </header>
 
   <p class="abstract">
-    <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. At and above the threshold we obtain a fractional decomposition into <em>k</em>-cycles using at most |<em>T</em>| translation orbits, where <em>T</em> is the forward step set.
+    <strong>Abstract.</strong> Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order <em>k</em>. If the forward steps occupy at least <em>k</em>/(2<em>k</em> − 2) of their coset, the maximum cut contains exactly (1 − 1/<em>k</em>) of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto <b>Z</b><sub>2</sub>. At and above the threshold we obtain a fractional decomposition into <em>k</em>-cycles using at most |<em>T</em>| translation orbits, where <em>T</em> is the forward step set. Actual closed-word completion counts give a further bound that can certify equality below the universal density threshold.
   </p>
 
   <div class="actions">
@@ -226,10 +226,19 @@
     <p class="note">For <em>k</em> = 3, the sharp threshold is 3<em>M</em>/4 in this Cayley family. For triangle-divisible balanced tripartite graphs in general, <a href="https://arxiv.org/abs/2609.31758">He and Cheng</a> prove that partite minimum degree 4<em>M</em>/5 suffices.</p>
   </section>
 
+  <section id="refinement">
+    <h2>A refinement from actual completions<a class="anchor" href="#refinement">#</a></h2>
+    <p><strong>Corollary 6.</strong> For each <em>s</em> ∈ <em>T</em>, count the elements <em>u</em> ∈ <em>T</em> for which <em>u</em><sup>−1</sup><em>s</em><sup>−(<em>k</em>−2)</sup> also belongs to <em>T</em>. Denote this count by <em>r</em><sub><em>s</em></sub>, and set β(<em>T</em>) = min<sub><em>s</em>∈<em>T</em></sub> <em>r</em><sub><em>s</em></sub>/(2|<em>T</em>|) and <em>B</em>(<em>T</em>) = min{β(<em>T</em>), 1/<em>k</em>}.</p>
+    <div class="theorem"><em>e</em>(<em>G</em>)<em>B</em>(<em>T</em>) ≤ ν*<sub><em>k</em></sub>(<em>G</em>) ≤ <em>D</em><sub>2</sub>(<em>G</em>) ≤ <em>e</em>(<em>G</em>)/<em>k</em></div>
+    <p>This lower bound is at least the density-only bound. If every <em>r</em><sub><em>s</em></sub> ≥ 2|<em>T</em>|/<em>k</em>, the graph has an exact deletion cost <em>e</em>(<em>G</em>)/<em>k</em> and a fractional <em>C</em><sub><em>k</em></sub>-decomposition using at most |<em>T</em>| translation orbits.</p>
+    <p><strong>A connected example below the threshold.</strong> For Γ = <b>Z</b><sub>20</sub>, <em>k</em> = 5 and <em>T</em> = {1, 16}, the density is 1/2, below 5/8. The counts are 2 and 1. Hence a graph with 40 edges has deletion cost 8 and maximum cut 32. The paper supplies the decomposition explicitly.</p>
+    <p>The verified refinement improves 71 of 237 instances and certifies the exact formula below the universal threshold in 35 instances. A positive refined packing is certified in 165 instances. These counts overlap. The proof is independent of the computation.</p>
+  </section>
+
   <section id="files">
     <h2>Files<a class="anchor" href="#files">#</a></h2>
     <p><a href="https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts/blob/main/check_cuts.py">Verification code</a> covers 237 finite instances, including 78 on nonabelian groups. The proofs are independent of the computation.</p>
-    <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (6 pages)
+    <pre>Odd-Cyclic-Quotients-Sharp-Maximum-Cuts.pdf   the note (8 pages)
 source/odd-quotients.tex                       LaTeX source (pdfLaTeX, TikZ)
 check_cuts.py                                 finite checks
 index.html                                     this landing page (GitHub Pages)
@@ -248,7 +257,7 @@ CITATION.cff                                   GitHub "Cite this repository"</pr
   author = {Xiangpeng Zhu},
   title  = {A Sharp Density Threshold for Maximum Cuts in Cayley Graphs over Odd Cyclic Quotients},
   year   = {2026},
-  note   = {Working draft v1.1, Beijing Institute of Technology},
+  note   = {Working draft v1.2, Beijing Institute of Technology},
   url    = {https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/}
 }</pre>
   </section>
