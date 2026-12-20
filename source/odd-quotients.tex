@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Maximum cuts in Cayley graphs}}
 \fancyhead[R]{\small\color{teal}\textsc{Odd cyclic quotients}}
-\fancyfoot[L]{\footnotesize\color{slate}\textsc{Research note}\enspace$\cdot$\enspace Working draft v1.1\enspace$\cdot$\enspace 20 December 2026}
+\fancyfoot[L]{\footnotesize\color{slate}\textsc{Research note}\enspace$\cdot$\enspace Working draft v1.2\enspace$\cdot$\enspace 20 December 2026}
 \fancyfoot[R]{\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
@@ -38,7 +38,7 @@ in Cayley Graphs over Odd Cyclic Quotients\par}
 \medskip
 {\large\bfseries\color{teal}Xiangpeng Zhu}\quad{\normalsize\color{slate}Beijing Institute of Technology}\par
 \smallskip
-\textbf{Abstract.} Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order $k$. If the forward steps occupy at least $k/(2k-2)$ of their coset, the maximum cut contains exactly $(1-1/k)$ of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto $\Z_2$. At and above the threshold we obtain a fractional decomposition into $k$-cycles using at most $|T|$ translation orbits, where $T$ is the forward step set.
+\textbf{Abstract.} Let the steps of a finite Cayley graph project to the two neighbors of zero in an odd cyclic quotient of order $k$. If the forward steps occupy at least $k/(2k-2)$ of their coset, the maximum cut contains exactly $(1-1/k)$ of the edges. We determine the sharp universal bound at every density, with connected cyclic examples. In the intermediate range we characterize equality by a homomorphism onto $\Z_2$. At and above the threshold we obtain a fractional decomposition into $k$-cycles using at most $|T|$ translation orbits, where $T$ is the forward step set. A further bound based on the actual numbers of closed-word completions can certify the same conclusions below the universal density threshold.
 
 \subt{1 \quad The problem and the result}
 Let $\pi:\Gamma\to\Z_k$ be a surjective homomorphism from a finite group, with $k\ge3$ odd. We write $\Gamma$ multiplicatively and $\Z_k$ additively. Set
@@ -240,6 +240,62 @@ of Section 3 attain $D_2(G)=e(G)L_k(\alpha)$. Both inequalities of
 Theorem 4 therefore become equalities on those same graphs. In
 particular $L_k(\alpha)$ is also the sharp lower bound for
 $\nu_k^*(G)/e(G)$ at every attainable density.
+
+\newpage
+\sectiontitle{7}{A refinement from the actual completions}
+The density bound uses only a lower estimate for the number of completions in Lemma 2. Retaining the actual counts gives a stronger bound for individual step sets. Put
+\[
+ r_s=\big|\{u\in T:u^{-1}s^{-(k-2)}\in T\}\big|,
+ \qquad
+ \beta(T)=\frac{\min_{s\in T}r_s}{2t},\qquad
+ B(T)=\min\{\beta(T),1/k\}.
+\]
+
+\panel{\key{Corollary 6.} Under the hypotheses of Theorem 1,
+\[
+             e(G)B(T)\le \nu_k^*(G)\le D_2(G)\le e(G)/k.
+\]
+Moreover $B(T)\ge L_k(\alpha)$. If $r_s\ge2t/k$ for every $s\in T$, then $D_2(G)=e(G)/k$ and $G$ has a fractional $C_k$-decomposition using at most $t$ translation orbits. This sufficient condition can hold below the universal density threshold.}
+
+\proofstart The bijection in Lemma 2 gives $r_s\ge\max\{0,2t-M\}$ for every $s$. This proves the comparison with $L_k(\alpha)$.
+
+Assume $B(T)>0$ and impose the covering inequalities only on closed words of the form $s^{k-2}uv$, as in Corollary 5. Choose a minimum-weight letter $s$ and use the notation $a,g,\bar c$ of Lemma 2. If $a\le1/k$, the first two inequalities of (3), without the last relaxation, give
+\[
+ 2t(\bar c-a)\ge r_s(1-ka)
+                 \ge 2t\beta(T)(1-ka).
+\]
+Thus $\bar c\ge\beta(T)+(1-k\beta(T))a\ge B(T)$. If $a>1/k$, the same conclusion follows from $\bar c\ge a$.
+
+Apply the convex minimization argument of Theorem 4 with $L=B(T)$ and the same family of closed words. Its hull is nonempty since every $r_s$ is positive. This produces a packing of weight $e(G)B(T)$. The argument in Corollary 5 reduces the number of translation orbits to at most $t$. If $B(T)=0$, use the empty packing. The remaining assertions follow from $\nu_k^*(G)\le D_2(G)\le e(G)/k$ and the fact that a packing of weight $e(G)/k$ loads every edge fully.\done
+
+\key{Scope of the refinement.} The threshold in Theorem 1 remains sharp as a statement depending only on $\alpha$. Corollary 6 uses additional information about $T$, so it can certify equality for particular graphs at smaller densities. All completions are tested with the indicated product order, which also applies to nonabelian groups.
+
+\newpage
+\sectiontitle{8}{An example and finite checks}
+\subt{A connected pentagon example below the density threshold}
+Take $\Gamma=\Z_{20}$, let $\pi$ be reduction modulo five, and put $T=\{1,16\}$. Then $M=4$, $t=2$ and $\alpha=1/2<5/8$. In additive notation,
+\[
+ U_1=\{1,16\},\qquad U_{16}=\{16\},\qquad \beta(T)=1/4>1/5.
+\]
+Indeed $U_s=\{u\in T:-u-3s\in T\}$. Corollary 6 gives $e(G)=40$, $D_2(G)=8$ and $\mc(G)=32$, whereas the density-only lower bound is zero. The generator $1$ makes the graph connected. A decomposition can also be read off directly. Choose the word $(1,1,1,1,16)$ with probability $5/8$ and $(16,16,16,16,16)$ with probability $3/8$, then a uniform starting vertex. Assign total mass eight. Each step has expected count $5/2$, so every edge has load $8(5/2)/20=1$.
+
+\subt{Verification of the refinement}
+The program \texttt{check\_cuts.py} computes the actual completion counts and checks Corollary 6 on all nonempty forward step sets in cyclic groups of orders $3$ through $20$, under reduction modulo every odd divisor $k\ge3$. It also checks the specified order-three quotients of $A_4$ and $S_3\times\Z_3$. For each graph it enumerates every coloring up to global reversal. SciPy proposes packing weights on the closed words; rational arithmetic then verifies nonnegativity, total mass, step capacities and support size at most $t$. The proof above is independent of these finite checks.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Cases\\
+\midrule
+All instances & 237\\
+Nonabelian instances & 78\\
+Improved lower bound, $B(T)>L_k(\alpha)$ & 71\\
+Exact formula certified below $\alpha_k$ & 35\\
+Positive $B(T)$ with a verified packing & 165\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts overlap and refer to group, quotient and step-set choices before graph isomorphisms are identified. The connected example above is also checked explicitly. Run \texttt{python check\_cuts.py} with assertions enabled in Python 3.12 or later, with NumPy and SciPy installed.
 
 \subt{References}
 {\small
