@@ -4,7 +4,6 @@ message: "If you refer to this research note, please cite it using the metadata 
 authors:
   - family-names: Zhu
     given-names: Xiangpeng
-    affiliation: Beijing Institute of Technology
 repository-code: https://github.com/Mgmiu/odd-cyclic-quotients-maximum-cuts
 url: https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/
 version: "1.2"
@@ -28,7 +27,6 @@ preferred-citation:
   authors:
     - family-names: Zhu
       given-names: Xiangpeng
-      affiliation: Beijing Institute of Technology
   year: 2026
-  notes: "Working draft v1.2, Beijing Institute of Technology"
+  notes: "Working draft v1.2"
   url: https://mgmiu.github.io/odd-cyclic-quotients-maximum-cuts/
